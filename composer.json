@@ -14,7 +14,7 @@
     "homepage": "https://kabinethq.com",
     "require": {
         "php": "^8.3",
-        "kabinet/core": "^0.1",
+        "kabinet/core": "^0.1.1",
         "kabinet/rbac-adapter": "1.0"
     },
     "require-dev": {
