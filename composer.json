@@ -1,0 +1,56 @@
+{
+    "name": "kabinet/rbac",
+    "description": "Roles and permissions for kabinet (Pro): permissions made from the panel's resources, actions and pages, layered in front of the framework's policies. Framework-free, with a Laravel layer (Kabinet\\Rbac\\Laravel) for apps on kabinet/laravel.",
+    "type": "library",
+    "keywords": [
+        "admin",
+        "panel",
+        "rbac",
+        "roles",
+        "permissions",
+        "kabinet"
+    ],
+    "homepage": "https://kabinethq.com",
+    "require": {
+        "php": "^8.3",
+        "kabinet/core": "^0.1"
+    },
+    "require-dev": {
+        "kabinet/laravel": "^0.1",
+        "laravel/framework": "^9.52 || ^10.0 || ^11.0 || ^12.0 || ^13.17",
+        "orchestra/testbench": "^7.22 || ^8.0 || ^9.0 || ^10.0 || ^11.0",
+        "phpunit/phpunit": "^12.5"
+    },
+    "suggest": {
+        "kabinet/laravel": "The Laravel layer (Kabinet\\Rbac\\Laravel): roles in the app's database, the roles and admins resources, the panel's own users, kabinet:super-admin."
+    },
+    "autoload": {
+        "psr-4": {
+            "Kabinet\\Rbac\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Kabinet\\Rbac\\Tests\\": "tests/",
+            "Kabinet\\Tests\\": "../core/tests/",
+            "Kabinet\\Laravel\\Tests\\": "../laravel/tests/"
+        }
+    },
+    "extra": {
+        "laravel": {
+            "providers": [
+                "Kabinet\\Rbac\\Laravel\\RbacServiceProvider"
+            ]
+        }
+    },
+    "config": {
+        "platform": {
+            "php": "8.3.0"
+        }
+    },
+    "minimum-stability": "stable",
+    "prefer-stable": true,
+    "scripts": {
+        "test": "phpunit"
+    }
+}
