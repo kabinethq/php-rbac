@@ -25,18 +25,17 @@ php artisan migrate
 
 Its service provider is auto-discovered. The migration adds the `kabinet_roles`, `kabinet_role_user` and `kabinet_users` tables.
 
-Enable RBAC where you build the panel, after the last resource and page, and register the roles resource:
+Enable RBAC where you build the panel, after the last resource and page. The roles resource comes with it, under
+**Access** in the menu (a resource of your own named `roles` takes its place):
 
 ```php
-use Kabinet\Rbac\Laravel\RoleResource;
 use Kabinet\Rbac\Rbac;
 use Kabinet\Rbac\Store;
 
 $this->app->singleton(Kabinet::class, function () {
     $kabinet = (new Kabinet)
         ->allow(fn (User $user) => $user->is_staff)
-        ->discover(app_path('Kabinet'), 'App\Kabinet')
-        ->resource(RoleResource::class);
+        ->discover(app_path('Kabinet'), 'App\Kabinet');
     Rbac::enable($kabinet, app(Store::class));
 
     return $kabinet->validate();
@@ -139,12 +138,8 @@ By default the panel signs in your app's users. To keep admins apart from them, 
 'users' => 'kabinet',
 ```
 
-The package defines a `kabinet` user provider, and the `kabinet` guard then signs in `Kabinet\Rbac\Laravel\Admin` from the `kabinet_users` table. Register their
-resource next to the roles:
-
-```php
-$kabinet->resource(RoleResource::class)->resource(AdminResource::class);
-```
+The package defines a `kabinet` user provider, and the `kabinet` guard then signs in `Kabinet\Rbac\Laravel\Admin` from the `kabinet_users` table. Their
+resource, **Access → Admins**, comes with them.
 
 `kabinet:user` creates a missing admin, asking for a name and a password; `--admin` also makes them a super admin. The admins form uses a
 [`Password`](./fields#password) field: it never shows the stored password, and blank keeps the current one.

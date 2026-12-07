@@ -26,15 +26,13 @@ On Laravel its service provider is auto-discovered.
 Enable it where you build the panel, after the last resource and page, and register the roles resource:
 
 ```php
-use Kabinet\Rbac\Laravel\RoleResource;
 use Kabinet\Rbac\Rbac;
 use Kabinet\Rbac\Store;
 
 $this->app->singleton(Kabinet::class, function () {
     $kabinet = (new Kabinet)
         ->allow(fn (User $user) => $user->is_staff)
-        ->discover(app_path('Kabinet'), 'App\Kabinet')
-        ->resource(RoleResource::class);
+        ->discover(app_path('Kabinet'), 'App\Kabinet');
     Rbac::enable($kabinet, app(Store::class));
 
     return $kabinet->validate();
