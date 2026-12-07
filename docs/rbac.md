@@ -51,6 +51,9 @@ php artisan kabinet:user --admin you@example.com
 The command creates a `Super admin` role on first use and gives it to that user. Hand out the other roles in the
 panel, under **Access → Roles**.
 
+Its menu, forms and permission names come in English and Ukrainian, by the app's locale. Another language, or
+other words: add the English text as keys to the app's `lang/<locale>.json`, which wins.
+
 ## Permissions
 
 A permission is a name. The package makes these from what you registered:

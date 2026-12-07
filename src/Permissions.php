@@ -11,8 +11,10 @@ final class Permissions extends CheckboxList
 {
     public static function make(string $key): static
     {
-        return parent::make($key)->options(fn () => [
-            ['value' => Rbac::ALL, 'label' => 'All permissions, present and future', 'group' => 'Everything'],
+        $t = Backend::translator();
+
+        return parent::make($key)->label($t->translate('Permissions'))->options(fn () => [
+            ['value' => Rbac::ALL, 'label' => $t->translate('All permissions, present and future'), 'group' => $t->translate('Everything')],
             ...Rbac::current()->catalog()->options(),
         ]);
     }

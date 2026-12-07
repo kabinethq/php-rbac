@@ -1,0 +1,21 @@
+{
+    "Access": "Доступ",
+    "Roles": "Ролі",
+    "Admins": "Адміністратори",
+    "Name": "Назва",
+    "Full name": "Ім'я",
+    "Email": "Email",
+    "Password": "Пароль",
+    "Permissions": "Права",
+    "Everything": "Усе",
+    "All permissions, present and future": "Усі права, наявні й майбутні",
+    "Pages": "Сторінки",
+    "View": "Перегляд",
+    "Create": "Створення",
+    "Update": "Зміна",
+    "Delete": "Видалення",
+    "Restore": "Відновлення",
+    "Delete permanently": "Видалення назавжди",
+    "You may only grant permissions you hold.": "Можна надавати лише ті права, які маєте самі.",
+    "You may only give or take roles whose permissions you hold.": "Можна давати чи забирати лише ролі, усі права яких маєте самі."
+}

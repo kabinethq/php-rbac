@@ -2,6 +2,8 @@
 
 namespace Kabinet\Rbac;
 
+use Kabinet\Backend;
+
 /** Every permission a role may grant, in groups: what the roles form offers. */
 final class Catalog
 {
@@ -27,13 +29,14 @@ final class Catalog
         return false;
     }
 
-    /** @return list<array{value: string, label: string, group: string}> as a `CheckboxList` takes them */
+    /** @return list<array{value: string, label: string, group: string}> as a `CheckboxList` takes them, translated */
     public function options(): array
     {
+        $t = Backend::translator();
         $options = [];
         foreach ($this->groups as $group => $permissions) {
             foreach ($permissions as $value => $label) {
-                $options[] = ['value' => $value, 'label' => $label, 'group' => $group];
+                $options[] = ['value' => $value, 'label' => $t->translate($label), 'group' => $t->translate($group)];
             }
         }
 

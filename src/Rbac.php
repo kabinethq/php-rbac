@@ -27,6 +27,9 @@ final class Rbac
     /** Who may do anything. */
     public const ALL = '*';
 
+    /** Its text in other languages, keyed by the English: a framework adapter loads them (`lang/uk.json`). */
+    public const TRANSLATIONS = __DIR__.'/../lang';
+
     /** Abilities that need no permission of their own: `viewAny` is `view`'s. */
     private const SAME = ['viewAny' => 'view'];
 
