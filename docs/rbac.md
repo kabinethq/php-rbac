@@ -46,7 +46,7 @@ $this->app->singleton(Kabinet::class, function () {
 Then give yourself every permission:
 
 ```bash
-php artisan kabinet:super-admin you@example.com
+php artisan kabinet:user --admin you@example.com
 ```
 
 The command creates a `Super admin` role on first use and gives it to that user. Hand out the other roles in the
@@ -146,7 +146,7 @@ resource next to the roles:
 $kabinet->resource(RoleResource::class)->resource(AdminResource::class);
 ```
 
-`kabinet:super-admin` creates the first admin. It asks for a name and a password. The admins form uses a
+`kabinet:user` creates a missing admin, asking for a name and a password; `--admin` also makes them a super admin. The admins form uses a
 [`Password`](./fields#password) field: it never shows the stored password, and blank keeps the current one.
 
 Your `allow()` rule still runs. With the panel's own users, `fn ($admin) => true` is usually enough.

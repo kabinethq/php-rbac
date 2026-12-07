@@ -44,7 +44,7 @@ $this->app->singleton(Kabinet::class, function () {
 Then give yourself every permission and hand out the other roles under **Access → Roles**:
 
 ```sh
-php artisan kabinet:super-admin you@example.com
+php artisan kabinet:user --admin you@example.com
 ```
 
 ## How it decides
