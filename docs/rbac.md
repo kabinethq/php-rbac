@@ -1,6 +1,6 @@
 # Roles and permissions
 
-Roles and permissions come with the kabinet Pro package `kabinet/rbac`. You give users roles in the panel itself,
+Roles and permissions come with the package `kabinet/rbac`. You give users roles in the panel itself,
 and each role grants a set of permissions. The package builds the list of permissions from your resources, actions
 and pages, so you don't declare them twice.
 
@@ -16,10 +16,10 @@ RBAC sits in front of your policies; it doesn't replace them:
 
 ## Installation
 
-`kabinet/rbac` is part of kabinet Pro, licensed separately. With access to the Pro packages:
+Install its Laravel adapter; it brings `kabinet/rbac` with it:
 
 ```bash
-composer require kabinet/rbac
+composer require kabinet/rbac-laravel
 php artisan migrate
 ```
 

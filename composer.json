@@ -1,7 +1,8 @@
 {
     "name": "kabinet/rbac",
-    "description": "Roles and permissions for kabinet (Pro): permissions made from the panel's resources, actions and pages, layered in front of the framework's policies. Framework-free, with a Laravel layer (Kabinet\\Rbac\\Laravel) for apps on kabinet/laravel.",
+    "description": "Roles and permissions for kabinet: permissions made from the panel's resources, actions and pages, layered in front of the framework's policies. Framework-free; its roles are stored by an adapter (kabinet/rbac-laravel).",
     "type": "library",
+    "license": "MIT",
     "keywords": [
         "admin",
         "panel",
@@ -13,17 +14,24 @@
     "homepage": "https://kabinethq.com",
     "require": {
         "php": "^8.3",
-        "kabinet/core": "^0.1"
+        "kabinet/core": "^0.1",
+        "kabinet/rbac-adapter": "1.0"
     },
     "require-dev": {
-        "kabinet/laravel": "^0.1",
-        "laravel/framework": "^9.52 || ^10.0 || ^11.0 || ^12.0 || ^13.17",
-        "orchestra/testbench": "^7.22 || ^8.0 || ^9.0 || ^10.0 || ^11.0",
+        "kabinet/rbac-laravel": "^0.1",
         "phpunit/phpunit": "^12.5"
     },
-    "suggest": {
-        "kabinet/laravel": "The Laravel layer (Kabinet\\Rbac\\Laravel): roles in the app's database, the roles and admins resources, the panel's own users, kabinet:super-admin."
-    },
+    "repositories": [
+        {
+            "type": "path",
+            "url": "../rbac-laravel",
+            "options": {
+                "versions": {
+                    "kabinet/rbac-laravel": "0.1.0"
+                }
+            }
+        }
+    ],
     "autoload": {
         "psr-4": {
             "Kabinet\\Rbac\\": "src/"
@@ -31,16 +39,7 @@
     },
     "autoload-dev": {
         "psr-4": {
-            "Kabinet\\Rbac\\Tests\\": "tests/",
-            "Kabinet\\Tests\\": "../core/tests/",
-            "Kabinet\\Laravel\\Tests\\": "../laravel/tests/"
-        }
-    },
-    "extra": {
-        "laravel": {
-            "providers": [
-                "Kabinet\\Rbac\\Laravel\\RbacServiceProvider"
-            ]
+            "Kabinet\\Rbac\\Tests\\": "tests/"
         }
     },
     "config": {

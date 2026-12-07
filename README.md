@@ -1,20 +1,21 @@
 # kabinet/rbac
 
 Roles and permissions for [kabinet](https://kabinethq.com) panels: users get roles in the panel itself, and
-each role grants permissions made from your resources, actions and pages. Part of kabinet Pro, licensed
-separately.
+each role grants permissions made from your resources, actions and pages.
 
 ## Requirements
 
 - PHP 8.3+
-- `kabinet/core` 0.1; for the Laravel layer, `kabinet/laravel` 0.1 (Laravel 9.52 – 13)
+- `kabinet/core` 0.1
+- An adapter that stores the roles: `kabinet/rbac-laravel` (Laravel 9.52 – 13). Composer asks for one
+  (`kabinet/rbac-adapter`).
 
 ## Install
 
-With access to the kabinet Pro packages:
+Install the adapter for your framework; it brings `kabinet/rbac` with it:
 
 ```sh
-composer require kabinet/rbac
+composer require kabinet/rbac-laravel
 php artisan migrate        # kabinet_roles, kabinet_role_user, kabinet_users
 ```
 
@@ -63,4 +64,4 @@ it with its own `Kabinet\Rbac\Store`.
 
 ## License
 
-kabinet Pro — commercial licence.
+MIT. See [LICENSE](LICENSE).
