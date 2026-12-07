@@ -30,14 +30,14 @@ use Kabinet\Rbac\Laravel\RoleResource;
 use Kabinet\Rbac\Rbac;
 use Kabinet\Rbac\Store;
 
-$this->app->singleton(Panel::class, function () {
-    $panel = (new Panel)
+$this->app->singleton(Kabinet::class, function () {
+    $kabinet = (new Kabinet)
         ->allow(fn (User $user) => $user->is_staff)
         ->discover(app_path('Kabinet'), 'App\Kabinet')
         ->resource(RoleResource::class);
-    Rbac::enable($panel, app(Store::class));
+    Rbac::enable($kabinet, app(Store::class));
 
-    return $panel->validate();
+    return $kabinet->validate();
 });
 ```
 

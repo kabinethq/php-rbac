@@ -14,11 +14,11 @@
     "homepage": "https://kabinethq.com",
     "require": {
         "php": "^8.3",
-        "kabinet/core": "^0.1.1",
+        "kabinet/core": "^0.2",
         "kabinet/rbac-adapter": "1.0"
     },
     "require-dev": {
-        "kabinet/rbac-laravel": "^0.1",
+        "kabinet/rbac-laravel": "^0.2",
         "phpunit/phpunit": "^12.5"
     },
     "repositories": [
@@ -27,7 +27,7 @@
             "url": "../rbac-laravel",
             "options": {
                 "versions": {
-                    "kabinet/rbac-laravel": "0.1.0"
+                    "kabinet/rbac-laravel": "0.2.0"
                 }
             }
         }

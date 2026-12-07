@@ -32,14 +32,14 @@ use Kabinet\Rbac\Laravel\RoleResource;
 use Kabinet\Rbac\Rbac;
 use Kabinet\Rbac\Store;
 
-$this->app->singleton(Panel::class, function () {
-    $panel = (new Panel)
+$this->app->singleton(Kabinet::class, function () {
+    $kabinet = (new Kabinet)
         ->allow(fn (User $user) => $user->is_staff)
         ->discover(app_path('Kabinet'), 'App\Kabinet')
         ->resource(RoleResource::class);
-    Rbac::enable($panel, app(Store::class));
+    Rbac::enable($kabinet, app(Store::class));
 
-    return $panel->validate();
+    return $kabinet->validate();
 });
 ```
 
@@ -143,7 +143,7 @@ The package defines a `kabinet` user provider, and the `kabinet` guard then sign
 resource next to the roles:
 
 ```php
-$panel->resource(RoleResource::class)->resource(AdminResource::class);
+$kabinet->resource(RoleResource::class)->resource(AdminResource::class);
 ```
 
 `kabinet:super-admin` creates the first admin. It asks for a name and a password. The admins form uses a

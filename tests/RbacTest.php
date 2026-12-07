@@ -4,7 +4,7 @@ namespace Kabinet\Rbac\Tests;
 
 use Kabinet\Backend;
 use Kabinet\Http\HttpError;
-use Kabinet\Panel;
+use Kabinet\Kabinet;
 use Kabinet\Ports\Access;
 use Kabinet\Ports\Events;
 use Kabinet\Ports\Files;
@@ -36,7 +36,7 @@ final class RbacTest extends TestCase
     /** @var list<array{string, string, mixed}> the query conditions added */
     private array $wheres = [];
 
-    private Panel $panel;
+    private Kabinet $kabinet;
 
     protected function setUp(): void
     {
@@ -81,8 +81,8 @@ final class RbacTest extends TestCase
             }
         }, $this->createStub(Files::class), $this->createStub(Queue::class), $this->createStub(Events::class), $this->createStub(Notifications::class));
 
-        $this->panel = (new Panel)->resource(Orders::class)->resource(Invoices::class)->page(Reports::class);
-        Rbac::enable($this->panel, new class($test) implements Store
+        $this->kabinet = (new Kabinet)->resource(Orders::class)->resource(Invoices::class)->page(Reports::class);
+        Rbac::enable($this->kabinet, new class($test) implements Store
         {
             public function __construct(private readonly RbacTest $test) {}
 
@@ -219,15 +219,15 @@ final class RbacTest extends TestCase
 
     public function test_a_page_needs_its_permission(): void
     {
-        $this->assertSame([], $this->panel->pageLinks($this->user()));
-        $this->assertSame(['reports'], array_column($this->panel->pageLinks($this->user('pages.reports')), 'name'));
+        $this->assertSame([], $this->kabinet->pageLinks($this->user()));
+        $this->assertSame(['reports'], array_column($this->kabinet->pageLinks($this->user('pages.reports')), 'name'));
         $this->expectExceptionObject(new HttpError(403));
-        $this->panel->getPage('reports', $this->user());
+        $this->kabinet->getPage('reports', $this->user());
     }
 
     public function test_the_menu_shows_what_the_user_s_roles_grant(): void
     {
-        $this->assertSame([['label' => 'Orders', 'resource' => 'orders']], $this->panel->menuFor($this->user('orders.view')));
+        $this->assertSame([['label' => 'Orders', 'resource' => 'orders']], $this->kabinet->menuFor($this->user('orders.view')));
     }
 
     public function test_permissions_take_only_the_catalog_s(): void

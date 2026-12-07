@@ -5,7 +5,7 @@ namespace Kabinet\Rbac;
 use Closure;
 use Kabinet\Backend;
 use Kabinet\Page;
-use Kabinet\Panel;
+use Kabinet\Kabinet;
 use Kabinet\Ports\Access;
 use Kabinet\Resource;
 use Kabinet\Source\Deletes;
@@ -41,25 +41,25 @@ final class Rbac
     /** @var array<string, ?string> the resource guarding a model, by model class */
     private array $resources = [];
 
-    private function __construct(private readonly Panel $panel, private readonly Store $store)
+    private function __construct(private readonly Kabinet $kabinet, private readonly Store $store)
     {
         $this->granted = new WeakMap;
     }
 
     /** Puts RBAC in front of the panel's policies and pages. Call it after the panel's last registration. */
-    public static function enable(Panel $panel, Store $store): self
+    public static function enable(Kabinet $kabinet, Store $store): self
     {
-        $rbac = self::$current = new self($panel, $store);
+        $rbac = self::$current = new self($kabinet, $store);
         Backend::wrapAccess(fn (Access $policies) => new RbacAccess($rbac, $policies, $store));
-        $panel->guardPages(fn (object $user, Page $page) => $rbac->allows($user, self::page($page)));
+        $kabinet->guardPages(fn (object $user, Page $page) => $rbac->allows($user, self::page($page)));
 
         return $rbac;
     }
 
     /** RBAC of `panel`, if it is enabled there. */
-    public static function of(Panel $panel): ?self
+    public static function of(Kabinet $kabinet): ?self
     {
-        return self::$current?->panel === $panel ? self::$current : null;
+        return self::$current?->kabinet === $kabinet ? self::$current : null;
     }
 
     public static function current(): self
@@ -92,10 +92,10 @@ final class Rbac
     public function catalog(): Catalog
     {
         $catalog = new Catalog;
-        foreach ($this->panel->registeredResources() as $resource) {
+        foreach ($this->kabinet->registeredResources() as $resource) {
             $catalog->add($resource::label(), self::resourcePermissions($resource));
         }
-        $pages = $this->panel->registeredPages();
+        $pages = $this->kabinet->registeredPages();
         if ($pages !== []) {
             $catalog->add('Pages', array_combine(array_map(self::page(...), $pages), array_map(fn (Page $page) => $page::label(), $pages)));
         }
@@ -125,7 +125,7 @@ final class Rbac
     {
         if (! array_key_exists($model, $this->resources)) {
             $this->resources[$model] = null;
-            foreach ($this->panel->registeredResources() as $name => $resource) {
+            foreach ($this->kabinet->registeredResources() as $name => $resource) {
                 if ($resource->subject() === $model) {
                     $this->resources[$model] = $name;
                     break;
