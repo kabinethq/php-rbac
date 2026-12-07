@@ -93,11 +93,11 @@ final class Rbac
     {
         $catalog = new Catalog;
         foreach ($this->panel->registeredResources() as $resource) {
-            $catalog->add($resource::LABEL, self::resourcePermissions($resource));
+            $catalog->add($resource::label(), self::resourcePermissions($resource));
         }
         $pages = $this->panel->registeredPages();
         if ($pages !== []) {
-            $catalog->add('Pages', array_combine(array_map(self::page(...), $pages), array_map(fn (Page $page) => $page::LABEL, $pages)));
+            $catalog->add('Pages', array_combine(array_map(self::page(...), $pages), array_map(fn (Page $page) => $page::label(), $pages)));
         }
         foreach ($this->extensions as $extension) {
             $extension($catalog);
