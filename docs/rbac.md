@@ -16,8 +16,7 @@ RBAC sits in front of your policies; it doesn't replace them:
 
 ## Installation
 
-Nothing is on Packagist yet: add a `path` repository for `../rbac` as for the other packages
-([Installation](./)), then:
+`kabinet/rbac` is part of kabinet Pro, licensed separately. With access to the Pro packages:
 
 ```bash
 composer require kabinet/rbac

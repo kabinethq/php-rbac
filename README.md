@@ -1,20 +1,66 @@
 # kabinet/rbac
 
-Roles and permissions for kabinet (kabinet Pro), in front of the framework's policies:
+Roles and permissions for [kabinet](https://kabinethq.com) panels: users get roles in the panel itself, and
+each role grants permissions made from your resources, actions and pages. Part of kabinet Pro, licensed
+separately.
 
-- **Permissions come from the panel.** They are made from its resources (`orders.view`, `orders.update`…), actions
-  with an ability of their own (`orders.ship`) and pages (`pages.reports`). Modules add theirs with `Rbac::extend`.
-- **A role grants a set of them**, or `*` for every one.
-- **The policy still decides which records.** Where the app's policy has the ability (or `scope`), it must agree
-  too. Without one, RBAC alone decides, and a user who may view a resource sees all its records.
+## Requirements
 
-Its core depends on `kabinet/core` alone and wraps the core's access port (`Backend::wrapAccess`), so it works under
-any adapter given a `Kabinet\Rbac\Store`. The Laravel layer, `Kabinet\Rbac\Laravel` (needs `kabinet/laravel`; its
-service provider is auto-discovered), brings one: roles in the app's database, the roles and admins resources, the
-panel's own users, `kabinet:super-admin`.
+- PHP 8.3+
+- `kabinet/core` 0.1; for the Laravel layer, `kabinet/laravel` 0.1 (Laravel 9.52 – 13)
 
-```php
-Rbac::enable($panel->resource(RoleResource::class), app(Store::class)); // after the last registration
+## Install
+
+With access to the kabinet Pro packages:
+
+```sh
+composer require kabinet/rbac
+php artisan migrate        # kabinet_roles, kabinet_role_user, kabinet_users
 ```
 
-Docs: [Roles and permissions](docs/rbac.md) (published with the Laravel · PHP docs). License: kabinet Pro.
+On Laravel its service provider is auto-discovered.
+
+## Quick start
+
+Enable it where you build the panel, after the last resource and page, and register the roles resource:
+
+```php
+use Kabinet\Rbac\Laravel\RoleResource;
+use Kabinet\Rbac\Rbac;
+use Kabinet\Rbac\Store;
+
+$this->app->singleton(Panel::class, function () {
+    $panel = (new Panel)
+        ->allow(fn (User $user) => $user->is_staff)
+        ->discover(app_path('Kabinet'), 'App\Kabinet')
+        ->resource(RoleResource::class);
+    Rbac::enable($panel, app(Store::class));
+
+    return $panel->validate();
+});
+```
+
+Then give yourself every permission and hand out the other roles under **Access → Roles**:
+
+```sh
+php artisan kabinet:super-admin you@example.com
+```
+
+## How it decides
+
+- Permissions come from the panel: `orders.view`, `orders.update`…, actions with an ability of their own
+  (`orders.ship`) and pages (`pages.reports`). Modules add theirs.
+- A role grants a set of them, or `*` for every one.
+- RBAC sits in front of your policies: where a policy has the ability (or `scope`), it must agree too. Without
+  one, RBAC alone decides.
+
+The core of the package depends on `kabinet/core` only and wraps its access port, so another adapter can use
+it with its own `Kabinet\Rbac\Store`.
+
+## Learn more
+
+- Docs: https://kabinethq.com/backends/laravel-php/rbac
+
+## License
+
+kabinet Pro — commercial licence.
